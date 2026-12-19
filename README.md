@@ -1,3 +1,7 @@
+# Wild Thumper Heavy + Puma560
+
+[Сборка, запуск и демонстрация](LAB.md)
+
 # ROS2 Workspace
 
 Collection of packages from ROS2 For Beginners course.

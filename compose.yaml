@@ -1,0 +1,36 @@
+services:
+  lab:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        USER_ID: ${USER_ID:-1000}
+        GROUP_ID: ${GROUP_ID:-1000}
+
+    image: ros2-lab:humble
+    container_name: ros2-lab
+
+    stdin_open: true
+    tty: true
+    init: true
+
+    shm_size: "2gb"
+
+    environment:
+      DISPLAY: "${DISPLAY:-:0}"
+      QT_QPA_PLATFORM: xcb
+      QT_X11_NO_MITSHM: "1"
+      GZ_VERSION: harmonic
+      GZ_IP: "127.0.0.1"
+      GZ_PARTITION: "ros2_lab"
+      ROS_DOMAIN_ID: "42"
+      LIBGL_ALWAYS_SOFTWARE: "${SOFTWARE_RENDERING:-0}"
+
+    volumes:
+      - .:/workspace/ros2_ws
+      - /mnt/wslg/.X11-unix:/tmp/.X11-unix:ro
+      - /mnt/wslg:/mnt/wslg:ro
+
+    working_dir: /workspace/ros2_ws
+
+    command: sleep infinity

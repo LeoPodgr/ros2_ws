@@ -1,0 +1,382 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="wildthumper">
+  <link name="base_footprint" />
+  <joint name="root_fixed" type="fixed">
+    <parent link="base_footprint" />
+    <child link="base_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="1 0.65 0.2" />
+      </geometry>
+      <material name="base_link2">
+        <color rgba=".15 .28 .35 1" />
+      </material>
+    </visual>
+  </link>
+  <link name="top_chassis_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.6 0.56 0.02" />
+      </geometry>
+      <material name="top_chassis_link3">
+        <color rgba=".72 .75 .78 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="top_chassis_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="top_chassis_link" />
+    <origin xyz="0 0 0.11" rpy="0 0 0" />
+  </joint>
+  <link name="front_left_wheel_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5707963267948966 0 0" />
+      <geometry>
+        <cylinder radius="0.15" length="0.105" />
+      </geometry>
+      <material name="front_left_wheel_link3">
+        <color rgba=".075 .085 .095 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5707963267948966 0 0" />
+      <geometry>
+        <cylinder radius="0.087" length="0.108" />
+      </geometry>
+      <material name="front_left_wheel_link5">
+        <color rgba=".94 .48 .08 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.04 0.055 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.055 0.011 0.016" />
+      </geometry>
+      <material name="front_left_wheel_link6">
+        <color rgba=".15 .19 .23 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="front_left_wheel_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="front_left_wheel_link" />
+    <origin xyz="0.34 0.392 -0.07" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1e+16" upper="1e+16" effort="1000" velocity="20" />
+  </joint>
+  <link name="front_right_wheel_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5707963267948966 0 0" />
+      <geometry>
+        <cylinder radius="0.15" length="0.105" />
+      </geometry>
+      <material name="front_right_wheel_link3">
+        <color rgba=".075 .085 .095 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5707963267948966 0 0" />
+      <geometry>
+        <cylinder radius="0.087" length="0.108" />
+      </geometry>
+      <material name="front_right_wheel_link5">
+        <color rgba=".94 .48 .08 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.04 -0.055 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.055 0.011 0.016" />
+      </geometry>
+      <material name="front_right_wheel_link6">
+        <color rgba=".15 .19 .23 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="front_right_wheel_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="front_right_wheel_link" />
+    <origin xyz="0.34 -0.392 -0.07" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1e+16" upper="1e+16" effort="1000" velocity="20" />
+  </joint>
+  <link name="mid_left_wheel_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5707963267948966 0 0" />
+      <geometry>
+        <cylinder radius="0.15" length="0.105" />
+      </geometry>
+      <material name="mid_left_wheel_link3">
+        <color rgba=".075 .085 .095 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5707963267948966 0 0" />
+      <geometry>
+        <cylinder radius="0.087" length="0.108" />
+      </geometry>
+      <material name="mid_left_wheel_link5">
+        <color rgba=".94 .48 .08 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.04 0.055 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.055 0.011 0.016" />
+      </geometry>
+      <material name="mid_left_wheel_link6">
+        <color rgba=".15 .19 .23 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="mid_left_wheel_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="mid_left_wheel_link" />
+    <origin xyz="0 0.392 -0.07" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1e+16" upper="1e+16" effort="1000" velocity="20" />
+  </joint>
+  <link name="mid_right_wheel_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5707963267948966 0 0" />
+      <geometry>
+        <cylinder radius="0.15" length="0.105" />
+      </geometry>
+      <material name="mid_right_wheel_link3">
+        <color rgba=".075 .085 .095 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5707963267948966 0 0" />
+      <geometry>
+        <cylinder radius="0.087" length="0.108" />
+      </geometry>
+      <material name="mid_right_wheel_link5">
+        <color rgba=".94 .48 .08 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.04 -0.055 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.055 0.011 0.016" />
+      </geometry>
+      <material name="mid_right_wheel_link6">
+        <color rgba=".15 .19 .23 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="mid_right_wheel_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="mid_right_wheel_link" />
+    <origin xyz="0 -0.392 -0.07" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1e+16" upper="1e+16" effort="1000" velocity="20" />
+  </joint>
+  <link name="rear_left_wheel_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5707963267948966 0 0" />
+      <geometry>
+        <cylinder radius="0.15" length="0.105" />
+      </geometry>
+      <material name="rear_left_wheel_link3">
+        <color rgba=".075 .085 .095 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5707963267948966 0 0" />
+      <geometry>
+        <cylinder radius="0.087" length="0.108" />
+      </geometry>
+      <material name="rear_left_wheel_link5">
+        <color rgba=".94 .48 .08 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.04 0.055 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.055 0.011 0.016" />
+      </geometry>
+      <material name="rear_left_wheel_link6">
+        <color rgba=".15 .19 .23 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="rear_left_wheel_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="rear_left_wheel_link" />
+    <origin xyz="-0.34 0.392 -0.07" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1e+16" upper="1e+16" effort="1000" velocity="20" />
+  </joint>
+  <link name="rear_right_wheel_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5707963267948966 0 0" />
+      <geometry>
+        <cylinder radius="0.15" length="0.105" />
+      </geometry>
+      <material name="rear_right_wheel_link3">
+        <color rgba=".075 .085 .095 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5707963267948966 0 0" />
+      <geometry>
+        <cylinder radius="0.087" length="0.108" />
+      </geometry>
+      <material name="rear_right_wheel_link5">
+        <color rgba=".94 .48 .08 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.04 -0.055 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.055 0.011 0.016" />
+      </geometry>
+      <material name="rear_right_wheel_link6">
+        <color rgba=".15 .19 .23 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="rear_right_wheel_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="rear_right_wheel_link" />
+    <origin xyz="-0.34 -0.392 -0.07" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1e+16" upper="1e+16" effort="1000" velocity="20" />
+  </joint>
+  <link name="imu_link" />
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="imu_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="link1">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://basic_robot/meshes/puma_link1.stl" scale=".0254 .0254 .0254" />
+      </geometry>
+      <material name="link15">
+        <color rgba=".12 .52 .45 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="puma_mount" type="fixed">
+    <parent link="top_chassis_link" />
+    <child link="link1" />
+    <origin xyz="0 0 0.01" rpy="0 0 0" />
+  </joint>
+  <link name="link2">
+    <visual>
+      <origin xyz="0 0 -0.1" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://basic_robot/meshes/puma_link2.stl" scale=".0254 .0254 .0254" />
+      </geometry>
+      <material name="link24">
+        <color rgba=".85 .23 .1 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="j1" type="revolute">
+    <parent link="link1" />
+    <child link="link2" />
+    <origin xyz="0 0 0.6718" rpy="1.5707963267948966 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-3.141592653589793" upper="3.141592653589793" effort="1000" velocity="20" />
+  </joint>
+  <link name="link3">
+    <visual>
+      <origin xyz="0 0 0.0435" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://basic_robot/meshes/puma_link3.stl" scale=".0254 .0254 .0254" />
+      </geometry>
+      <material name="link34">
+        <color rgba=".12 .35 .72 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="j2" type="revolute">
+    <parent link="link2" />
+    <child link="link3" />
+    <origin xyz="0 0 0.1501" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5707963267948966" upper="1.5707963267948966" effort="1000" velocity="20" />
+  </joint>
+  <link name="link4">
+    <visual>
+      <origin xyz="0 0 -0.0406" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://basic_robot/meshes/puma_link4.stl" scale=".0254 .0254 .0254" />
+      </geometry>
+      <material name="link44">
+        <color rgba=".12 .52 .45 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="j3" type="revolute">
+    <parent link="link3" />
+    <child link="link4" />
+    <origin xyz="0.4318 0 0.0406" rpy="0 0 -1.5707963267948966" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5707963267948966" upper="1.5707963267948966" effort="1000" velocity="20" />
+  </joint>
+  <link name="link5">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://basic_robot/meshes/puma_link5.stl" scale=".0254 .0254 .0254" />
+      </geometry>
+      <material name="link54">
+        <color rgba=".85 .23 .1 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="j4" type="revolute">
+    <parent link="link4" />
+    <child link="link5" />
+    <origin xyz="0.3621 0 -0.0406" rpy="1.5707963267948966 0 1.5707963267948966" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5707963267948966" upper="1.5707963267948966" effort="1000" velocity="20" />
+  </joint>
+  <link name="link6">
+    <visual>
+      <origin xyz="0 0 0" rpy="3.141592653589793 0 1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://basic_robot/meshes/puma_link6.stl" scale=".0254 .0254 .0254" />
+      </geometry>
+      <material name="link64">
+        <color rgba=".12 .35 .72 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="j5" type="revolute">
+    <parent link="link5" />
+    <child link="link6" />
+    <origin xyz="0 0 0.071" rpy="1.5707963267948966 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5707963267948966" upper="1.5707963267948966" effort="1000" velocity="20" />
+  </joint>
+  <link name="link7">
+    <visual>
+      <origin xyz="0 0 -0.01" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://basic_robot/meshes/puma_link7.stl" scale=".0254 .0254 .0254" />
+      </geometry>
+      <material name="link74">
+        <color rgba=".12 .52 .45 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="j6" type="revolute">
+    <parent link="link6" />
+    <child link="link7" />
+    <origin xyz="0 0.0558 0" rpy="-1.5707963267948966 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5707963267948966" upper="1.5707963267948966" effort="1000" velocity="20" />
+  </joint>
+</robot>

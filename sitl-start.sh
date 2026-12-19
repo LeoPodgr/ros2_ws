@@ -1,5 +1,19 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
-mkdir -p ./sitl
+set -e
 
-(cd ./sitl && nice ../3rdparty/ardupilot/Tools/autotest/sim_vehicle.py -D -G --out 127.0.0.1:14550 --out 127.0.0.1:14551 -v Rover --add-param-file=../wildthumper.parm --model JSON --aircraft wildthumper --map --console -m "--load-module horizon")
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+mkdir -p "$ROOT_DIR/sitl"
+cd "$ROOT_DIR/sitl"
+
+exec "$ROOT_DIR/3rdparty/ardupilot/Tools/autotest/sim_vehicle.py" \
+    -v Rover \
+    --model JSON \
+    --aircraft wildthumper \
+    --add-param-file="$ROOT_DIR/wildthumper.parm" \
+    --out=127.0.0.1:14550 \
+    --out=127.0.0.1:14551 \
+    --map \
+    --console \
+    --no-rebuild

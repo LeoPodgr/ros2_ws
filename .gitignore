@@ -1,5 +1,33 @@
-__pycache__
-build
-install
-log
-sitl
+# ROS 2 / colcon
+build/
+install/
+log/
+
+# ArduPilot SITL
+sitl/
+*.tlog
+*.tlog.raw
+*.BIN
+eeprom.bin
+mav.parm
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# IDE
+.idea/
+.vscode/
+
+# Local environment
+.env
+*.log
+
+# Archives
+*.zip
+*.tar.gz
+
+# OS
+.DS_Store
+Thumbs.db

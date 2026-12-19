@@ -31,8 +31,14 @@ def generate_launch_description():
 
     # Set the path to the SDF model files.
     pkg_models_path = os.path.join(pkg_share, "models")
-    os.environ["GZ_SIM_RESOURCE_PATH"] += os.pathsep + pkg_models_path
-    os.environ["GZ_SIM_RESOURCE_PATH"] += os.pathsep + os.path.join(pkg_share, "..")
+    # os.environ["GZ_SIM_RESOURCE_PATH"] += os.pathsep + pkg_models_path
+    # os.environ["GZ_SIM_RESOURCE_PATH"] += os.pathsep + os.path.join(pkg_share, "..")
+    os.environ["GZ_SIM_RESOURCE_PATH"] = os.pathsep.join(
+    filter(None, [
+        os.environ.get("GZ_SIM_RESOURCE_PATH", ""),
+        pkg_models_path,
+        os.path.join(pkg_share, ".."),
+    ]))
 
     # Launch configuration variables specific to simulation
     model = LaunchConfiguration("model")
