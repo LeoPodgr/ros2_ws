@@ -2,6 +2,8 @@
 
 [Сборка, запуск и демонстрация](LAB.md)
 
+Видео пример работы: https://disk.yandex.ru/d/TnZsIhaBJYfTCA
+
 # ROS2 Workspace
 
 Collection of packages from ROS2 For Beginners course.
