@@ -74,9 +74,14 @@
         "span": "cpp"
     },
     "python.autoComplete.extraPaths": [
-        "${workspaceFolder}/install/my_robot_interfaces/local/lib/python3.10/dist-packages"
+        "${workspaceFolder}/install/my_robot_interfaces/local/lib/python3.10/dist-packages",
+        "/opt/ros/humble/lib/python3.10/site-packages",
+        "/opt/ros/humble/local/lib/python3.10/dist-packages"
     ],
     "python.analysis.extraPaths": [
-        "${workspaceFolder}/install/my_robot_interfaces/local/lib/python3.10/dist-packages"
+        "${workspaceFolder}/install/my_robot_interfaces/local/lib/python3.10/dist-packages",
+        "/opt/ros/humble/lib/python3.10/site-packages",
+        "/opt/ros/humble/local/lib/python3.10/dist-packages"
+
     ]
 }

@@ -374,4 +374,43 @@
         </plugin>
     </gazebo>
 
+    <joint name="j7" type="fixed">
+        <parent link="link7"/>
+        <child link="camera"/>
+        <origin xyz="0 0 0.04" rpy="${-M_PI} ${-M_PI/2} 0"/>
+    </joint>
+
+    <link name="camera">
+        <inertial>
+            <mass value="0.01"/>
+            <inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/>
+        </inertial>
+    </link>
+
+    <gazebo reference="camera">
+        <sensor name="camera_sensor" type="camera">
+            <always_on>1</always_on>
+            <update_rate>20</update_rate>
+            <visualize>true</visualize>
+            <topic>camera</topic>
+            <camera>
+                <!-- Horizontal FOV 60 degrees -->
+                <horizontal_fov>1.047197</horizontal_fov>
+                <image>
+                    <width>1920</width>
+                    <height>1080</height>
+                </image>
+                <clip>
+                    <near>0.02</near>
+                    <far>1000</far>
+                </clip>
+                <noise>
+                    <type>gaussian</type>
+                    <mean>0.0</mean>
+                    <stddev>0.007</stddev>
+                </noise>
+            </camera>
+        </sensor>
+    </gazebo>
+
 </robot>

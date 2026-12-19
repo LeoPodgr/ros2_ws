@@ -87,3 +87,7 @@ Compatible with Ubuntu 22.04 and ROS2 Humble Hawksbill.
     gz service -s /world/empty/set_pose \
     --reqtype gz.msgs.Pose --reptype gz.msgs.Boolean --timeout 1000 \
     --req 'name: "Puma560", position: {x: 1.0, y: 0.5, z: 0.0}'
+
+    ros2 run tf2_ros tf2_echo world camera
+
+    ros2 service call /detect_enable std_srvs/srv/SetBool "{data: true}"

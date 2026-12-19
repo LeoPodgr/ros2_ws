@@ -120,7 +120,11 @@ def generate_launch_description():
     bridge = Node(
         package="ros_gz_bridge",
         executable="parameter_bridge",
-        arguments=["/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock"],
+        arguments=[
+            "/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock",
+            "/camera@sensor_msgs/msg/Image[gz.msgs.Image",
+            "/camera_info@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo",
+            ],
         output="screen",
     )
 
@@ -147,6 +151,11 @@ def generate_launch_description():
         arguments=["base_controller"]
     )
 
+    control_system = Node(
+        package="control_system",
+        executable="camera_node",
+    )
+
     # Create the launch description and populate
     ld = LaunchDescription()
 
@@ -168,5 +177,6 @@ def generate_launch_description():
     ld.add_action(joint_trajectory_controller)
     ld.add_action(joint_controller_gui)
     ld.add_action(base_controller)
+    ld.add_action(control_system)
 
     return ld

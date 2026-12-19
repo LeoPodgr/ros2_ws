@@ -8,7 +8,14 @@ Panels:
         - /Status1
         - /TF1
       Splitter Ratio: 0.5
-    Tree Height: 302
+    Tree Height: 171
+  - Class: rviz_common/Displays
+    Help Height: 70
+    Name: Displays
+    Property Tree Widget:
+      Expanded: ~
+      Splitter Ratio: 0.5
+    Tree Height: 371
 Visualization Manager:
   Class: ""
   Displays:
@@ -48,6 +55,10 @@ Visualization Manager:
         Expand Link Details: false
         Expand Tree: false
         Link Tree Style: Links in Alphabetic Order
+        camera:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
         link1:
           Alpha: 1
           Show Axes: false
@@ -83,6 +94,18 @@ Visualization Manager:
           Show Axes: false
           Show Trail: false
           Value: true
+        virtual_link_x:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        virtual_link_y:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        world:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
       Mass Properties:
         Inertia: false
         Mass: false
@@ -96,6 +119,8 @@ Visualization Manager:
       Frame Timeout: 15
       Frames:
         All Enabled: true
+        camera:
+          Value: true
         link1:
           Value: true
         link2:
@@ -110,26 +135,142 @@ Visualization Manager:
           Value: true
         link7:
           Value: true
+        virtual_link_x:
+          Value: true
+        virtual_link_y:
+          Value: true
+        world:
+          Value: true
       Marker Scale: 0.30000001192092896
       Name: TF
       Show Arrows: true
       Show Axes: true
       Show Names: true
       Tree:
-        link1:
-          link2:
-            link3:
-              link4:
-                link5:
-                  link6:
-                    link7:
-                      {}
+        world:
+          virtual_link_x:
+            virtual_link_y:
+              link1:
+                link2:
+                  link3:
+                    link4:
+                      link5:
+                        link6:
+                          link7:
+                            camera:
+                              {}
       Update Interval: 0
+      Value: true
+    - Class: rviz_default_plugins/Camera
+      Enabled: false
+      Far Plane Distance: 100
+      Image Rendering: background and overlay
+      Name: Camera
+      Overlay Alpha: 0.5
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /camera
+      Value: false
+      Visibility:
+        Grid: true
+        Image: true
+        PointStamped: true
+        RobotModel: true
+        TF: true
+        Value: true
+      Zoom Factor: 1
+    - Class: rviz_default_plugins/Image
+      Enabled: true
+      Max Value: 1
+      Median window: 5
+      Min Value: 0
+      Name: Image
+      Normalize Range: true
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /camera
+      Value: true
+    - Class: rviz_default_plugins/Image
+      Enabled: true
+      Max Value: 1
+      Median window: 5
+      Min Value: 0
+      Name: Image
+      Normalize Range: true
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /image_with_rect
+      Value: true
+    - Alpha: 1
+      Class: rviz_default_plugins/PointStamped
+      Color: 204; 41; 204
+      Enabled: true
+      History Length: 1
+      Name: PointStamped
+      Radius: 0.20000000298023224
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        Filter size: 10
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /detected_object
+      Value: true
+    - Class: rviz_default_plugins/Image
+      Enabled: true
+      Max Value: 1
+      Median window: 5
+      Min Value: 0
+      Name: Image
+      Normalize Range: true
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /camera
+      Value: true
+    - Class: rviz_default_plugins/Image
+      Enabled: false
+      Max Value: 1
+      Median window: 5
+      Min Value: 0
+      Name: Image
+      Normalize Range: true
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /image_with_rect
+      Value: false
+    - Class: rviz_default_plugins/Image
+      Enabled: true
+      Max Value: 1
+      Median window: 5
+      Min Value: 0
+      Name: Image
+      Normalize Range: true
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /image_with_rect
       Value: true
   Enabled: true
   Global Options:
     Background Color: 48; 48; 48
-    Fixed Frame: link1
+    Fixed Frame: world
     Frame Rate: 30
   Name: root
   Tools:
@@ -166,33 +307,37 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz_default_plugins/Orbit
-      Distance: 1.6064448356628418
+      Distance: 15.817462921142578
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.05999999865889549
         Stereo Focal Distance: 1
         Swap Stereo Eyes: false
         Value: false
       Focal Point:
-        X: -0.02070833556354046
-        Y: -0.2012583166360855
-        Z: 0.2868482768535614
+        X: 0.8752167224884033
+        Y: -0.834770143032074
+        Z: 1.1010651588439941
       Focal Shape Fixed Size: true
       Focal Shape Size: 0.05000000074505806
       Invert Z Axis: false
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Pitch: 0.39539799094200134
+      Pitch: 0.48039817810058594
       Target Frame: <Fixed Frame>
       Value: Orbit (rviz)
-      Yaw: 1.1653980016708374
+      Yaw: 2.5153958797454834
     Saved: ~
 Window Geometry:
+  Camera:
+    collapsed: false
   Displays:
     collapsed: false
-  Height: 531
+  Height: 861
   Hide Left Dock: false
   Hide Right Dock: false
-  QMainWindow State: 000000ff00000000fd000000010000000000000156000001b9fc0200000001fb000000100044006900730070006c006100790073010000003d000001b9000000c900ffffff00000231000001b900000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
+  Image:
+    collapsed: false
+  QMainWindow State: 000000ff00000000fd00000001000000000000015600000303fc0200000008fb0000000a0049006d006100670065000000003d000000d60000002800fffffffb0000000a0049006d006100670065000000003d0000017a0000002800fffffffb0000000a0049006d0061006700650000000159000000c50000002800fffffffb0000000a0049006d006100670065010000003d000000e70000002800fffffffb0000000a0049006d006100670065010000012a000000da0000002800fffffffb000000100044006900730070006c006100790073010000020a00000136000000c900fffffffb000000100044006900730070006c006100790073000000011d000000d9000000c900fffffffb0000000c00430061006d0065007200610000000154000000a20000002800ffffff000002310000030300000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
   Width: 909
-  X: 1009
-  Y: 184
+  X: 695
+  Y: 93
